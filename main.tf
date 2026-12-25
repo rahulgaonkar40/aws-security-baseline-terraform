@@ -4,3 +4,9 @@ module "vpc" {
   project_name = var.project_name
   vpc_cidr     = var.vpc_cidr
 }
+
+module "s3_audit" {
+  source = "./modules/s3_audit"
+
+  project_name = var.project_name
+}
