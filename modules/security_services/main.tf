@@ -64,3 +64,9 @@ resource "aws_securityhub_standards_subscription" "aws_fsbp" {
   depends_on    = [aws_securityhub_account.this]
   standards_arn = "arn:aws:securityhub:${data.aws_region.current.name}::standards/aws-foundational-security-best-practices/v/1.0.0"
 }
+
+# CKV2_AWS_3: Auto-enroll all AWS Organization member accounts (run from delegated GuardDuty admin account)
+resource "aws_guardduty_organization_configuration" "this" {
+  auto_enable_organization_members = "ALL"
+  detector_id                      = aws_guardduty_detector.this.id
+}
